@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Virtual Seva local fixture</title>
+<style>
+  .fields { display: flex; gap: 1em; }
+  .control { display: grid; }
+  .control label { grid-row: 1; }
+  #people { margin-top: 18em; }
+</style>
+<main>
+  <form>
+    <section id="general">
+      <div class="section-title">General Details</div>
+      <div class="fields">
+        <label>Gothram <span>*</span><input></label>
+        <label>Email Address <span>*</span><input type="email"></label>
+        <label>City <span>*</span><input></label>
+        <label>State <span>*</span><input></label>
+        <label>Country <span>*</span><input></label>
+        <label>Pincode <span>*</span><input></label>
+      </div>
+    </section>
+    <section id="people">
+      <div class="section-title container-heading"><span class="heading">Gruhastha Details</span></div>
+      <div id="rows"></div>
+    </section>
+  </form>
+</main>
+<template id="native">
+  <div class="fields">
+    <div class="control"><input required><label>Name <span>*</span></label></div>
+    <div class="control"><input type="tel" required><label>Age <span>*</span></label></div>
+    <div class="control"><select required><option value=""></option><option value="F">Female</option><option value="M">Male</option></select><label>Gender <span>*</span></label></div>
+    <div class="control"><select required><option value=""></option><option value="A">Aadhaar Card</option></select><label>Photo ID Proof <span>*</span></label></div>
+    <div class="control"><input required><label>Photo ID Number <span>*</span></label></div>
+  </div>
+</template>
+<template id="custom">
+  <div><div class="ptWmAW_mainContainer fields">
+    <div><input class="floating-input" name="name" type="text" label="Name" required></div>
+    <div><input class="floating-input" name="age" type="tel" label="Age" required></div>
+    <div>
+      <input class="floating-input" name="gender" type="text" label="Gender" readonly required>
+      <ul hidden><li>Male</li><li>Female</li></ul>
+    </div>
+    <div>
+      <input class="floating-input" name="idType" type="text" label="Photo ID Proof" readonly disabled required>
+      <ul hidden><li>Passport</li><li>Aadhaar Card</li></ul>
+    </div>
+    <div><input class="floating-input" name="idNumber" type="text" label="Photo ID Number" disabled required></div>
+  </div></div>
+</template>
+<script>
+  const spat = ['/spat/pilgrim-details', '/accommodation/pilgrim-details', '/ssdpat/pilgrim-details', '/pilgrim-details'].includes(location.pathname);
+  const custom = spat || new URLSearchParams(location.search).get('layout') === 'custom';
+  const template = document.querySelector(custom ? '#custom' : '#native');
+  document.querySelector('#rows').append(template.content.cloneNode(true), template.content.cloneNode(true));
+  if (spat) {
+    document.querySelector('#rows').append(template.content.cloneNode(true), template.content.cloneNode(true));
+    document.querySelector('#people .heading').textContent = 'Pilgrim Details';
+  }
+  if (custom) {
+    const form = document.querySelector('form');
+    form.replaceWith(...form.children);
+    document.querySelector('#people .container-heading').className = 'container-heading';
+    document.querySelector('#rows').className = 'grid-container';
+    for (const row of document.querySelectorAll('.grid-container > div')) {
+      const proof = row.querySelector('[name=idType]');
+      const number = row.querySelector('[name=idNumber]');
+      if (spat) {
+        row.querySelector('[name=name]').name = 'fname';
+        row.querySelector('[name=age]').type = 'number';
+        proof.name = 'photoIdType';
+        number.name = 'idProofNumber';
+      }
+      for (const input of row.querySelectorAll('input')) {
+        let lastValue = '';
+        input.addEventListener('input', event => {
+          if (!event.isTrusted) { input.value = lastValue; return; }
+          lastValue = input.value;
+          if (input.name === 'age') proof.disabled = !input.value;
+        });
+        if (!input.readOnly) continue;
+        const options = input.nextElementSibling;
+        input.addEventListener('click', event => {
+          if (event.isTrusted) options.hidden = false;
+        });
+        options.addEventListener('click', event => {
+          if (!event.isTrusted || event.target.tagName !== 'LI') return;
+          input.value = lastValue = event.target.textContent;
+          options.hidden = true;
+          if (input === proof) number.disabled = false;
+        });
+      }
+    }
+  }
+</script>
+</html>

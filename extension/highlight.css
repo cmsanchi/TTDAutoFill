@@ -1,0 +1,5 @@
+[data-ttd-guide-field] {
+  outline: 3px solid #a84c18 !important;
+  outline-offset: 3px !important;
+  scroll-margin-block: 5rem;
+}

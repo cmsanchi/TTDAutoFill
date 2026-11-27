@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Local booking fixture</title>
+<main>
+  <form id="contact"><h2>Contact details</h2><label>Name <input id="contact-name"></label></form>
+  <form id="booking">
+    <h2>Pilgrim Details</h2>
+    <table>
+      <thead><tr><th>Name</th><th>Age</th><th>Gender</th><th>Photo ID Proof</th><th>ID Number</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <label><input type="checkbox" id="declaration"> I confirm these details.</label>
+    <button>Continue</button>
+  </form>
+  <template id="pilgrim-row">
+    <tr>
+      <td><input name="pilgrimName"></td>
+      <td><input name="age" type="number"></td>
+      <td><select name="gender"><option value="">Select Gender</option><option value="M">Male</option><option value="F">Female</option></select></td>
+      <td><select name="idProofType"><option value="">Select ID proof</option><option value="P">Passport</option><option value="A">Aadhaar Card</option></select></td>
+      <td><input name="idNumber"></td>
+    </tr>
+  </template>
+</main>
+<script>
+  function appendPilgrim() {
+    document.querySelector('tbody').append(document.querySelector('template').content.cloneNode(true));
+  }
+  appendPilgrim();
+  const scenario = location.pathname.split('/').pop();
+  if (scenario === 'mismatch') document.querySelector('[name=pilgrimName]').value = 'Existing Traveller';
+  if (scenario === 'existing-id') document.querySelector('[name=idNumber]').value = '999999999999';
+  if (scenario === 'fixed-proof') {
+    document.querySelector('[name=idProofType]').value = 'P';
+    document.querySelector('[name=pilgrimName]').setAttribute('onpaste', 'return false');
+  }
+  if (scenario === 'loading') {
+    const waiting = document.createElement('tr');
+    waiting.className = 'pilgrim-row';
+    waiting.innerHTML = '<td colspan="5">Loading pilgrim details…</td>';
+    document.querySelector('tbody').prepend(waiting);
+  }
+  if (scenario === 'restricted') {
+    for (const field of document.querySelectorAll('[name=pilgrimName], [name=age]')) {
+      field.dataset.attempts = '0';
+      field.addEventListener('input', event => {
+        if (event.isTrusted) return;
+        field.dataset.attempts = String(Number(field.dataset.attempts) + 1);
+        setTimeout(() => { field.value = ''; }, 120);
+      });
+    }
+  }
+  document.addEventListener('submit', event => {
+    event.preventDefault();
+    document.body.dataset.submitted = 'true';
+  });
+</script>
+</html>

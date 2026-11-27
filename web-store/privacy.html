@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy | chandra_ttd_auto_fill</title>
+  <style>
+    :root { color: #302a24; background: #fffcf7; font: 100%/1.6 system-ui, sans-serif; }
+    main { max-width: 44rem; margin: 3rem auto; padding: 0 1.25rem; }
+    h1, h2 { line-height: 1.2; }
+    h1 { margin: 0 0 .5rem; }
+    h2 { margin: 1.8rem 0 .4rem; font-size: 1.25rem; }
+    p { margin: .4rem 0 .8rem; }
+    header p { overflow-wrap: anywhere; }
+    a { color: #773e26; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Privacy policy</h1>
+      <p>chandra_ttd_auto_fill · Passphrase-protected release 1.5.0</p>
+    </header>
+    <p>This extension helps you enter pilgrim details on the Tirumala Tirupati Devasthanams (TTD) booking portal. You choose whose details to enter and when to use them. Only add another person’s details with their permission.</p>
+
+    <h2>What you save</h2>
+    <p>The extension stores each pilgrim’s full name, age, gender, identity document type and full Aadhaar number in the Chrome profile where you use it. Older profiles may contain a different document type and number. Chrome also remembers your autofill setting. The developer receives no copy of these records.</p>
+
+    <h2>How your passphrase protects saved profiles</h2>
+    <p>During setup, you review how the extension will use pilgrim details, agree in the popup and create a passphrase. The extension uses the passphrase locally to derive an encryption key with PBKDF2 and SHA-256. It encrypts the saved profiles with AES-GCM before writing them to persistent storage. The extension keeps the derived key in Chrome’s session memory. Neither the developer nor the TTD portal receives your passphrase.</p>
+    <p>If you upgrade an existing installation from version 1.4.1, its previous records are unencrypted until you complete passphrase setup. The extension checks the encrypted copy before removing the earlier records from its storage.</p>
+    <p>Your encrypted profiles survive a browser restart. Once unlocked, they are available for autofill during that Chrome session. Anyone using that unlocked session can view the full details. After restarting Chrome, enter the passphrase again to unlock your profiles. The developer has no recovery key and cannot reset a forgotten passphrase.</p>
+
+    <h2>What the booking portal can see</h2>
+    <p>When autofill is on, the extension reads page text, field labels and current field values on <a href="https://ttdevasthanams.ap.gov.in/">the TTD portal</a> to find the pilgrim form. It uses the letters you type, the selected row and form changes to match a saved person and guide you through any remaining fields. This happens in your browser. The extension keeps no history of your browsing or keystrokes.</p>
+    <p>Typing a matching name or choosing a match places saved details into the TTD form. TTD can read values as soon as they are in the page, even before you submit a booking. The bundled practice form runs locally. You review and submit any actual booking yourself.</p>
+
+    <h2>What the guide displays and copies</h2>
+    <p>The guide can display all saved pilgrims and their full ID numbers. The list opens automatically on recognized forms that block paste. Anyone viewing your screen can see the displayed details. On forms that allow paste, choosing <strong>Start guide</strong> copies each pasteable field value as the guide advances. <strong>Copy value</strong> copies the current value. This can place a full Aadhaar number on the system clipboard. Clipboard history and synchronization follow your device settings.</p>
+
+    <h2>How to control or delete your information</h2>
+    <p>Unlock the extension to view or edit your pilgrims. Encrypted profiles are retained until you delete them or remove the extension. To delete a pilgrim, choose <strong>Remove</strong> and then <strong>Save pilgrim</strong>. Turn off <strong>Autofill on TTD</strong> to pause use on the portal. Removing the extension clears its saved records from that Chrome profile. Clear clipboard history separately if you used the copy feature. Changes to local records apply only to the extension. TTD manages information it has already received.</p>
+
+    <h2>Limited use</h2>
+    <p>The extension uses pilgrim information only to provide the autofill and guidance described here. Its use and transfer of user data follow the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store Limited Use requirements</a>. The extension has no advertising, analytics or data-selling features.</p>
+  </main>
+</body>
+</html>

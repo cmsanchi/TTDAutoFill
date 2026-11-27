@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>chandra_ttd_auto_fill</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="aadhaar.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body class="profile-editor">
+  <header>
+    <h1>chandra_ttd_auto_fill</h1>
+    <p>Saved in this Chrome profile.</p>
+  </header>
+
+  <section class="settings" aria-label="Autofill settings">
+    <label class="switch-label">
+      <span>Autofill on TTD</span>
+      <input type="checkbox" role="switch" id="enabled" disabled>
+    </label>
+    <p>With autofill on, type the first letter of a saved pilgrim’s name in the booking form. If several names match, choose one or keep typing.</p>
+  </section>
+
+  <form id="editor" autocomplete="off" novalidate>
+    <fieldset id="workspace" disabled>
+      <div class="section-heading">
+        <h2>Pilgrims</h2>
+        <button type="button" id="view-all">View all pilgrims</button>
+        <p>Names match in any list order.</p>
+      </div>
+      <div id="profiles"></div>
+      <p id="empty" hidden>Add a pilgrim to prepare your booking details.</p>
+    </fieldset>
+    <footer>
+      <button type="submit" id="save" disabled>Save pilgrim</button>
+      <button type="button" id="add-pilgrim" disabled>Add pilgrim</button>
+      <a href="practice.html" target="_blank" rel="noopener">Try a practice form</a>
+      <p id="status" role="status"></p>
+    </footer>
+  </form>
+
+  <section id="saved-view" aria-labelledby="saved-heading" hidden>
+    <div class="section-heading">
+      <h2 id="saved-heading">Saved pilgrims</h2>
+      <button type="button" id="back-to-editor">Back to editor</button>
+    </div>
+    <p id="saved-message" role="status"></p>
+    <ol id="saved-list"></ol>
+  </section>
+
+  <template id="saved-pilgrim">
+    <li class="pilgrim">
+      <h3></h3>
+      <dl>
+        <dt>Age</dt><dd class="saved-age"></dd>
+        <dt>Gender</dt><dd class="saved-gender"></dd>
+        <dt class="saved-id-label"></dt><dd class="saved-id-number"></dd>
+      </dl>
+    </li>
+  </template>
+
+  <template id="profile">
+    <details class="pilgrim">
+      <summary>
+        <span class="number" aria-hidden="true"></span>
+        <span class="summary-name"></span>
+      </summary>
+      <div class="fields">
+        <label class="wide">Full name
+          <input name="name" required maxlength="150" placeholder="As printed on Aadhaar">
+        </label>
+        <label>Age
+          <input type="number" name="age" required min="0" max="125" step="1" inputmode="numeric" placeholder="Years">
+        </label>
+        <label>Gender
+          <select name="gender" required>
+            <option value="">Choose gender</option>
+            <option>Male</option>
+            <option>Female</option>
+          </select>
+        </label>
+        <label class="wide">Aadhaar number
+          <input type="text" name="idNumber" inputmode="numeric" required pattern="[0-9]{12}" placeholder="12 digits" spellcheck="false">
+        </label>
+        <p class="wide id-note" hidden></p>
+        <div class="wide row-actions">
+          <button type="button" class="text-button" data-action="up">Move up</button>
+          <button type="button" class="text-button remove" data-action="remove">Remove</button>
+        </div>
+      </div>
+    </details>
+  </template>
+</body>
+</html>

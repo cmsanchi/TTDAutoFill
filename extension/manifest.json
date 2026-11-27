@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "chandra_ttd_auto_fill",
+  "version": "1.4.12",
+  "description": "Type the first letter of a saved pilgrimâ€™s name to fill their details on the TTD booking portal.",
+  "permissions": ["storage"],
+  "background": {"service_worker": "profile-reader.js"},
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "chandra_ttd_auto_fill",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [{
+    "matches": ["https://ttdevasthanams.ap.gov.in/*", "https://tirupatibalaji.ap.gov.in/"],
+    "js": ["aadhaar.js", "fields.js", "guide.js", "content.js"],
+    "css": ["highlight.css"],
+    "run_at": "document_start"
+  }]
+}

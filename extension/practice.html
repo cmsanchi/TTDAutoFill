@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice form · chandra_ttd_auto_fill</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="practice.css">
+  <link rel="stylesheet" href="highlight.css">
+  <script src="practice.js" defer></script>
+  <script src="fields.js" defer></script>
+  <script src="aadhaar.js" defer></script>
+  <script src="guide.js" defer></script>
+  <script src="content.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div>
+      <span>chandra_ttd_auto_fill</span>
+      <a href="popup.html" target="_blank" rel="noopener">Edit saved pilgrims</a>
+    </div>
+  </header>
+  <main>
+    <h1>Practice form</h1>
+    <p class="introduction">Type the first letter of a saved pilgrim’s name to fill their row. If several names match, choose one or type another letter.</p>
+    <p id="setup" role="status" hidden></p>
+    <label class="mode">
+      <input id="typing" type="checkbox" aria-describedby="mode-help">
+      <span>Disable paste for practice<small id="mode-help">Switching modes clears the practice rows.</small></span>
+    </label>
+
+    <form id="practice-form" autocomplete="off">
+      <p id="restriction" hidden>Paste is disabled. As soon as a name matches, the guide shows that pilgrim and highlights any field that still needs your input.</p>
+      <div class="table-scroll">
+        <table>
+          <caption>Pilgrim details</caption>
+          <thead>
+            <tr>
+              <th scope="col">Pilgrim</th>
+              <th scope="col">Full name</th>
+              <th scope="col">Age</th>
+              <th scope="col">Gender</th>
+              <th scope="col">ID proof</th>
+              <th scope="col">ID number</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <button type="button" id="add-row">Add pilgrim row</button>
+    </form>
+  </main>
+  <template id="row">
+    <tr>
+      <th scope="row"></th>
+      <td><input name="pilgrimName" aria-label="Full name"></td>
+      <td><input name="age" type="number" min="0" max="125" aria-label="Age"></td>
+      <td><select name="gender" aria-label="Gender">
+        <option value="">Select</option>
+        <option>Male</option><option>Female</option>
+      </select></td>
+      <td><select name="idProofType" aria-label="ID proof" disabled>
+        <option>Aadhaar Card</option>
+      </select></td>
+      <td><input name="idNumber" type="text" aria-label="Aadhaar number" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" spellcheck="false"></td>
+    </tr>
+  </template>
+</body>
+</html>
